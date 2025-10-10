@@ -1,0 +1,9 @@
+EESchema-DOCLIB  Version 2.0
+#
+$CMP VLRE31R1S2-GS08
+D LED Uni-Color Yellow 590nm Automotive 2-Pin SMD T/R
+K
+F https://www.mouser.de/datasheet/2/427/vlre31r1s2-1766927.pdf
+$ENDCMP
+#
+#End Doc Library
