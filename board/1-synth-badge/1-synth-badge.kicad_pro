@@ -487,10 +487,10 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "fab/",
+      "plot": "/home/xenu/MEGA/lepi-labs/1-synth-badge/board/1-synth-badge/fab/",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "1-synth-badge.glb",
       "svg": "",
       "vrml": ""
     },

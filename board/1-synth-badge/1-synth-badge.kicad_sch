@@ -1755,12 +1755,6 @@
 		(uuid "81a74308-1282-4a41-88bd-1f051261551b")
 	)
 	(junction
-		(at 43.18 92.71)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b9fd5de1-5885-4668-bf19-551c30b644e2")
-	)
-	(junction
 		(at 135.89 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1845,26 +1839,6 @@
 			(type default)
 		)
 		(uuid "2441e069-44a4-4c66-9e70-9b2d48b68694")
-	)
-	(wire
-		(pts
-			(xy 88.9 96.52) (xy 88.9 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26ea9a25-c592-4f98-8047-712fcb0825ca")
-	)
-	(wire
-		(pts
-			(xy 48.26 92.71) (xy 43.18 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28080d57-a0ec-4d14-9ac1-711582f914f6")
 	)
 	(wire
 		(pts
@@ -1998,23 +1972,13 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 77.47) (xy 43.18 92.71)
+			(xy 43.18 77.47) (xy 43.18 99.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9041a6fa-ef39-4408-b9a3-1817b7034e34")
-	)
-	(wire
-		(pts
-			(xy 63.5 92.71) (xy 71.12 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "906e5728-4a38-4405-9f56-e80e5ab82f75")
 	)
 	(wire
 		(pts
@@ -2025,16 +1989,6 @@
 			(type default)
 		)
 		(uuid "9a06e396-69f9-45ed-a434-3d566fdfb4a7")
-	)
-	(wire
-		(pts
-			(xy 43.18 92.71) (xy 43.18 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ecd00be-5664-4d7b-b3dd-e10efd7e8d85")
 	)
 	(wire
 		(pts
@@ -2178,16 +2132,6 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 96.52) (xy 88.9 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4d9c5b0-5943-4042-952d-13bde6f015d1")
-	)
-	(wire
-		(pts
 			(xy 187.96 92.71) (xy 163.83 92.71)
 		)
 		(stroke
@@ -2255,126 +2199,6 @@
 			(type default)
 		)
 		(uuid "fea819f8-56ae-41e8-aae2-3b97020efd2e")
-	)
-	(symbol
-		(lib_id "VLRE31R1S2-GS08:VLRE31R1S2-GS08")
-		(at 48.26 92.71 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "006c0d14-05cc-4b3b-bb70-bd4432805d42")
-		(property "Reference" "EYE_LED2"
-			(at 55.88 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VLRE31R1S2-GS08"
-			(at 55.88 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "VLRE31R1S2-GS08:VLRE31R1S2GS08"
-			(at 60.96 186.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.de/datasheet/2/427/vlre31r1s2-1766927.pdf"
-			(at 60.96 286.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Description" "LED Uni-Color Yellow 590nm Automotive 2-Pin SMD T/R"
-			(at 48.26 92.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Height" "2.1"
-			(at 60.96 486.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "78-VLRE31R1S2-GS08"
-			(at 60.96 586.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Vishay-Semiconductors/VLRE31R1S2-GS08?qs=RzxYCzJDjPUAxj5OVlxHhQ%3D%3D"
-			(at 60.96 686.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "Vishay"
-			(at 60.96 786.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "VLRE31R1S2-GS08"
-			(at 60.96 886.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "903ebe56-fd75-4a94-b759-bb939c2a64bf")
-		)
-		(pin "2"
-			(uuid "676fbb98-7b61-4e86-b7c5-14428ca54074")
-		)
-		(instances
-			(project "1-synth-badge"
-				(path "/6cd0f207-f584-4828-b736-f0d33a7913ee"
-					(reference "EYE_LED2")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "SLW-88229-2-SMT-TR:SLW-88229-2-SMT-TR")
@@ -2878,126 +2702,6 @@
 			(project ""
 				(path "/6cd0f207-f584-4828-b736-f0d33a7913ee"
 					(reference "BAT1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "CR1206-FX-1650ELF:CR1206-FX-1650ELF")
-		(at 71.12 92.71 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "34056dec-8298-4538-8201-c2d5e02121ac")
-		(property "Reference" "R2"
-			(at 80.01 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "CR1206-FX-1650ELF"
-			(at 80.01 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "CR1206-FX-1650EL:RESC3216X75N"
-			(at 85.09 188.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://componentsearchengine.com/Datasheets/1/CR1206-FX-1650ELF.pdf"
-			(at 85.09 288.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Description" "Thick Film Resistors - SMD 165ohm 1%"
-			(at 71.12 92.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Height" "0.75"
-			(at 85.09 488.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "652-CR1206FX-1650ELF"
-			(at 85.09 588.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.com/Search/Refine.aspx?Keyword=652-CR1206FX-1650ELF"
-			(at 85.09 688.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "Bourns"
-			(at 85.09 788.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "CR1206-FX-1650ELF"
-			(at 85.09 888.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0e875ea8-a947-4e8b-9ac9-7488271121bf")
-		)
-		(pin "2"
-			(uuid "4aa48a6f-15a0-4c29-827a-3ae3c48819eb")
-		)
-		(instances
-			(project "1-synth-badge"
-				(path "/6cd0f207-f584-4828-b736-f0d33a7913ee"
-					(reference "R2")
 					(unit 1)
 				)
 			)
