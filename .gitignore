@@ -5,3 +5,14 @@ board/1-synth-badge/1-synth-badge-backups
 model/*.blend1
 model/*.glb
 
+
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml

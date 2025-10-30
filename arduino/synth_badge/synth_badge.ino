@@ -9,58 +9,185 @@ const int HORN_R = 10;
 const int MODE_SW = 3;
 
 const byte MODE_ADDR = 0;
-const byte UPDATE_WAIT_MS = 3000;
-int currentMode = 0;
+const int UPDATE_WAIT_MS = 3000;
+unsigned int currentMode = 0;
 
-void writeEyes(int val) {
+void writeEyes(byte val) {
   analogWrite(EYE_L, val);
   analogWrite(EYE_R, val);
 }
 
-void writeHorn(int l, int m, int r) {
+void writeHorn(byte l, byte m, byte r) {
   analogWrite(HORN_L, l);
   analogWrite(HORN_M, m);
   analogWrite(HORN_R, r);
 }
 
-void earChase() {
-  static int frame = 0;
+void modeHornChase() {
+  static int hornFrame = 0;
   const int lowB = 10;
   const int highB = 255;
-  if (frame > 100 && frame <= 110) {
+  if (hornFrame > 100 && hornFrame <= 110) {
     writeHorn(lowB, lowB, highB);
-  } else if (frame > 110 && frame <= 120) {
+  } else if (hornFrame > 110 && hornFrame <= 120) {
     writeHorn(lowB, highB, lowB);
-  } else if (frame > 120 && frame <= 130) {
+  } else if (hornFrame > 120 && hornFrame <= 130) {
     writeHorn(highB, lowB, lowB);
   } else {
     writeHorn(lowB, lowB, lowB);
   }
-  if (++frame > 250) {
-    frame = 0;
+  if (++hornFrame > 250) {
+    hornFrame = 0;
   }
-}
 
-void blink() {
-  static int frame = 0;
-  if ((frame > 500 && frame < 510) || (frame > 520 && frame < 530)) {
+  static int eyeFrame = 0;
+  if ((eyeFrame > 500 && eyeFrame < 510) || (eyeFrame > 520 && eyeFrame < 530)) {
     writeEyes(0);
   } else {
     writeEyes(255);
   }
-  if (++frame > 540) {
-    frame = 0;
+  if (++eyeFrame > 540) {
+    eyeFrame = 0;
   }
-}
 
-void modeEarChase() {
-  earChase();
-  blink();
   delay(10);
 }
 
+void modeCalm() {
+  static int frame = 0;
+  float fframe = (float) frame;
+
+  int hornL = 127 + sin(fframe / 30.0) * 127;
+  int hornM = 127 + sin(fframe / 30.0 + 3.14 / 4) * 127;
+  int hornR = 127 + sin(fframe / 30.0 + 3.14 / 2) * 127;
+  writeHorn(hornL, hornM, hornR);
+
+  static int blinkFrame = random(50, 1000);
+  if (frame > blinkFrame && frame < blinkFrame + 10 || frame > blinkFrame + 20 && frame < blinkFrame + 30) {
+    writeEyes(0);
+  } else {
+    writeEyes(255);
+  }
+
+  if ((float) ++frame > 4.0 * 3.14 * 30.0) {
+    frame = 0;
+    blinkFrame = random(50, 1000);
+  }
+  delay(10);
+}
+
+void modeStartled() {
+  static int frame = 0;
+  static int startFrame = random(0, 200);
+  static int awakeDuration = random(100, 400);
+
+  if (frame < startFrame) {
+    writeHorn(0, 0, 0);
+    writeEyes(0);
+  } else if (frame >= startFrame && frame < startFrame + 5) {
+    writeHorn(255, 0, 0);
+  } else if (frame >= startFrame + 5 && frame < startFrame + 10) {
+    writeHorn(255, 255, 0);
+  } else if (frame >= startFrame + 10 && frame < startFrame + 15) {
+    writeHorn(255, 255, 255);
+  } else if (frame >= startFrame + 15 && frame < startFrame + awakeDuration) {
+    writeEyes(255);
+  } else if (frame >= startFrame + awakeDuration) {
+    int offset = frame - startFrame - awakeDuration;
+    writeEyes(max(0, 255 - offset * 3));
+    writeHorn(max(0, 255 - max(0, (offset - 120)) * 3),
+              max(0, 255 - max(0, (offset - 90)) * 3),
+              max(0, 255 - max(0, (offset - 60)) * 3));
+  }
+
+  if (++frame > 1000) {
+    frame = 0;
+  }
+  delay(10);
+}
+
+void modeBounce() {
+  static int frame = 0;
+  int bounceFrame = frame % 40;
+  if (bounceFrame < 10) {
+    writeHorn(255, 0, 0);
+  } else if (bounceFrame >= 10 && bounceFrame < 20) {
+    writeHorn(0, 255, 0);
+  } else if (bounceFrame >= 20 && bounceFrame < 30) {
+    writeHorn(0, 0, 255);
+  } else if (bounceFrame >= 30) {
+    writeHorn(0, 255, 0);
+  }
+
+  if (frame > 200 && frame < 210 || frame > 220 && frame < 230) {
+    writeEyes(0);
+  } else {
+    writeEyes(255);
+  }
+
+  if (++frame > 400)
+    frame = 0;
+  
+  delay(10);
+}
+
+void modeRace() {
+  static int frame = 0;
+  static int fillAmount = 1;
+  static bool fillingUp = true;
+  const int fillMax = 100;
+
+  if (frame % 20 == 0 && fillingUp) {
+    fillAmount++;
+  } else if (frame % 20 == 0) {
+    fillAmount--;
+  }
+  if (fillAmount >= fillMax) {
+    fillingUp = false;
+  } else if (fillAmount == 1) {
+    fillingUp = true;
+  }
+
+  static int currentHorn = 0;
+  if (currentHorn < 400) {
+    writeHorn(255, 0, 0);
+  } else if (currentHorn >= 400 && currentHorn < 800) {
+    writeHorn(0, 255, 0);
+  } else if (currentHorn > 800 && currentHorn < 1200) {
+    writeHorn(0, 0, 255);
+  } else if (currentHorn >= 1200) {
+    writeHorn(0, 0, 0);
+  }
+  currentHorn = (currentHorn + fillAmount / 2) % 1600;
+
+  static int blinkFrame = random(100, 320);
+  int eyeBrightness = 10 + fillAmount * 2;
+  if (frame >= blinkFrame && frame < blinkFrame + 10 || frame >= blinkFrame + 20 && frame < blinkFrame + 30) {
+    writeEyes(0);
+  } else {
+    writeEyes(eyeBrightness);
+  }
+
+  if (++frame > 400) {
+    frame = 0;
+    blinkFrame = random(100, 320);
+  }
+
+  delay(10);
+}
+
+void modeOn() {
+  writeHorn(255, 255, 255);
+  writeEyes(255);
+}
+
 void (*MODES[])() = {
-  modeEarChase
+  modeHornChase,
+  modeCalm,
+  modeStartled,
+  modeBounce,
+  modeRace,
+  modeOn
 };
 constexpr int NUM_MODES = sizeof(MODES) / sizeof(void (*)());
 
@@ -71,6 +198,8 @@ void setup() {
   pinMode(HORN_M, OUTPUT);
   pinMode(HORN_R, OUTPUT);
   pinMode(MODE_SW, INPUT_PULLUP);
+
+  randomSeed(analogRead(0));
 
   EEPROM.get(MODE_ADDR, currentMode);
   if (currentMode > NUM_MODES)
