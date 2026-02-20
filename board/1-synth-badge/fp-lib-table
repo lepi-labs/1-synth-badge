@@ -8,4 +8,5 @@
   (lib (name "SKRMAAE010")(type "KiCad")(uri "${KIPRJMOD}/libraries/SKRMAAE010")(options "")(descr ""))
   (lib (name "PHAP3344CR")(type "KiCad")(uri "${KIPRJMOD}/libraries/PHAP3344CR")(options "")(descr ""))
   (lib (name "SLW-88229-2-SMT-TR")(type "KiCad")(uri "${KIPRJMOD}/libraries/SLW-88229-2-SMT-TR")(options "")(descr ""))
+  (lib (name "Connector_UPDI")(type "KiCad")(uri "/home/xenu/MEGA/lepi-labs/2-protogen-badge/board/libraries/Connector_UPDI.pretty")(options "")(descr ""))
 )

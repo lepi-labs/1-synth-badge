@@ -108,14 +108,14 @@ void modeStartled() {
 
 void modeBounce() {
   static int frame = 0;
-  int bounceFrame = frame % 40;
-  if (bounceFrame < 10) {
+  int bounceFrame = frame % 20;
+  if (bounceFrame < 5) {
     writeHorn(255, 0, 0);
-  } else if (bounceFrame >= 10 && bounceFrame < 20) {
+  } else if (bounceFrame >= 5 && bounceFrame < 10) {
     writeHorn(0, 255, 0);
-  } else if (bounceFrame >= 20 && bounceFrame < 30) {
+  } else if (bounceFrame >= 10 && bounceFrame < 15) {
     writeHorn(0, 0, 255);
-  } else if (bounceFrame >= 30) {
+  } else if (bounceFrame >= 15) {
     writeHorn(0, 255, 0);
   }
 
@@ -176,12 +176,55 @@ void modeRace() {
   delay(10);
 }
 
+void modeDoubleBlink() {
+  static int frame = 0;
+
+  if (frame >= 40 && frame < 50) {
+    writeHorn(255, 0, 0);
+  } else if (frame >= 50 && frame < 60) {
+    writeHorn(0, 0, 0);
+  } else if (frame >= 60 && frame < 70) {
+    writeHorn(255, 0, 0);
+  } else if (frame >= 70 && frame < 80) {
+    writeHorn(0, 0, 0);
+  } else if (frame >= 80 && frame < 90) {
+    writeHorn(0, 255, 0);
+  } else if (frame >= 90 && frame < 100) {
+    writeHorn(0, 0, 0);
+  } else if (frame >= 100 && frame < 110) {
+    writeHorn(0, 255, 0);
+  } else if (frame >= 110 && frame < 120) {
+    writeHorn(0, 0, 0);
+  } else if (frame >= 120 && frame < 130) {
+    writeHorn(0, 0, 255);
+  } else if (frame >= 130 && frame < 140) {
+    writeHorn(0, 0, 0);
+  } else if (frame >= 140 && frame < 150) {
+    writeHorn(0, 0, 255);
+  } else if (frame >= 150 && frame < 160) {
+    writeHorn(0, 0, 0);
+  }
+
+  static int blinkFrame = random(100, 320);
+  if (frame >= blinkFrame && frame < blinkFrame + 10 || frame >= blinkFrame + 20 && frame < blinkFrame + 30) {
+    writeEyes(0);
+  } else {
+    writeEyes(255);
+  }
+
+  if (++frame > 400) {
+    frame = 0;
+  }
+  delay(10);
+}
+
 void modeOn() {
   writeHorn(255, 255, 255);
   writeEyes(255);
 }
 
 void (*MODES[])() = {
+  modeDoubleBlink,
   modeHornChase,
   modeCalm,
   modeStartled,
