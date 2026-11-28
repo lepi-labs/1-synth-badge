@@ -7,7 +7,7 @@
   # https://devenv.sh/packages/
   packages = with pkgs; [
     arduino-ide
-    blender
+    #blender
     git
     git-lfs
     inkscape
